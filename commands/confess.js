@@ -1,0 +1,3 @@
+'use strict'
+function toSC(t){const m={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};return String(t).toLowerCase().split('').map(c=>m[c]||c).join('')}
+export default { name:"confess", description:"Anonymous confession", aliases:["confession","anon"], execute: async (sock,m,args)=>{ const chatId=m.chat||m.key?.remoteJid; const footer=`> ${toSC("powered by storm x")}`; const q=args.join(' '); if(!q) return sock.sendMessage(chatId,{text:`🤫 ${toSC("use")}: .confess I like someone in this group\n${footer}`},{quoted:m}); await sock.sendMessage(chatId,{text:`🤫 *${toSC("anonymous confession")}*\n\n"${q}"\n\n${footer}`},{quoted:m}); } };

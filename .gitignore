@@ -1,0 +1,104 @@
+node_modules/
+sessions/
+auth/
+creds/
+.env
+*.log
+*.bak
+*.py
+backup_stray/
+unlock.py
+fix_*.py
+
+# Local backups
+backups/
+*.backup
+*.owner-backup
+*.bak*
+*.save
+
+# Local bot settings
+database/prefix_*.json
+
+# Private admin tracker data
+src/database/admintracker/*.json
+*.before-fix*
+
+# Private credentials and session records
+src/database/session/
+database/telegram_sessions.json
+.env.*
+!.env.example
+
+# Per-phone private settings and history
+database/ai_history_*.json
+database/ai_settings_*.json
+database/antibug_*.json
+database/antidelete_*.json
+database/antigroupmention_*.json
+database/antilink_*.json
+database/antilink2_*.json
+database/antilink2_warns_*.json
+database/automute_*.json
+database/lang_*.json
+database/mode_*.json
+database/prefix_*.json
+database/sudo_*.json
+database/vip_*.json
+database/warns_*.json
+database/warnlimit_*.json
+database/disconnected-settings/
+database/permanent-disconnect-pending/
+
+# Local backup files
+*.backup*
+*.before-*
+*.old
+
+# Publishing safety
+.env*
+!.env.example
+node_modules/
+**/creds.json
+**/sessions/
+**/session-backup*/
+**/session-backups*/
+*.pid
+*.log
+*.pyc
+__pycache__/
+clones/
+backup-old/
+backups/
+*.backup*
+*.bak*
+*.audit-backup*
+*.owner-backup*
+*.disconnect-backup
+*.worker-backup
+*.recovery-backup
+*.debug-backup
+*.before-*
+*.old
+*.disabled
+*.save
+
+# Private runtime state
+data/search2.json
+data/uptime.json
+database/goodbye.json
+database/ludo_*.json
+database/menu_style_*.json
+database/premium.json
+database/storm-ai/bots/*.json
+database/storm-ai/conversations/*.json
+database/welcome.json
+src/database/banned.json
+src/database/mode.json
+
+# STORM local development backups and runtime data
+*.pre-*
+local-system/data/
+temp/
+database/antigroupstatus_*.json
+database/voice_settings/voice_*.json

@@ -1,0 +1,3 @@
+'use strict'
+function toSC(t){const m={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};return String(t).toLowerCase().split('').map(c=>m[c]||c).join('')}
+export default { name:"interp", description:"Interpolate - smooth video info", aliases:["interpolate","60fps"], execute: async (sock,m,args)=>{ const chatId=m.chat||m.key?.remoteJid; const footer=`> ${toSC("powered by storm x")}`; await sock.sendMessage(chatId,{text:`🎬 ${toSC("interp")}\n\n${toSC("reply to a video with")} .interp\n${toSC("to get smooth 60fps version - coming soon, ffmpeg needed on server")}\n${footer}`},{quoted:m}); } };

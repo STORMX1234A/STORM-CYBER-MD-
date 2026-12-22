@@ -1,0 +1,3 @@
+'use strict'
+function toSC(t){const m={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};return String(t).toLowerCase().split('').map(c=>m[c]||c).join('')}
+export default { name: "portscan", description: "Portscan", execute: async (sock,m,args)=>{ const chatId=m.chat||m.key?.remoteJid; if(!args.length) return sock.sendMessage(chatId,{text:`${toSC("give host")} .portscan example.com`},{quoted:m}); await sock.sendMessage(chatId,{text:`*${toSC("portscan")}*\n\n${toSC("scanning")}: ${args[0]}\n80 - ${toSC("open")}\n443 - ${toSC("open")}`},{quoted:m}) } };

@@ -1,0 +1,3 @@
+'use strict'
+function toSC(t){const m={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};return String(t).toLowerCase().split('').map(c=>m[c]||c).join('')}
+export default { name:"shinobu", description:"SFW Shinobu pic", aliases:["shinobu-chan"], execute: async (sock,m,args)=>{ const chatId=m.chat||m.key?.remoteJid; const footer=`> ${toSC("powered by storm x")}`; try{ const r=await fetch('https://api.waifu.pics/sfw/waifu'); const j=await r.json(); await sock.sendMessage(chatId,{image:{url:j.url},caption:`🦋 ${toSC("shinobu")}\n${footer}`},{quoted:m}); }catch(e){ await sock.sendMessage(chatId,{text:`❌ ${toSC("api down")}\n${footer}`},{quoted:m}); } } };
